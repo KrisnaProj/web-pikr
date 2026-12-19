@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Konseling | PIK-R GenRe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">PIK-R <span>GenRe</span></div>
+            <ul class="nav-links">
+                <li><a href="main.html">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang</a></li>
+                <li><a href="index.html#program">Program</a></li>
+                <li><a href="konseling.html" class="active">Konseling</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Judul Halaman -->
+    <section class="hero hero-small">
+        <div class="hero-content">
+            <h1>Layanan Konseling Remaja</h1>
+            <p>Pilih cara bercerita yang paling nyaman buatmu: kirim pesan online atau buat janji temu langsung dengan konselor sebaya.</p>
+        </div>
+    </section>
+
+    <!-- Pilihan Mode Konseling (Nanti diaktifkan dengan JS) -->
+    <section class="section">
+        <div class="container">
+            <div class="mode-tabs">
+                <button type="button" id="tab-online" class="tab-btn active">Konseling Online</button>
+                <button type="button" id="tab-langsung" class="tab-btn">Konseling Langsung &amp; Jadwal</button>
+            </div>
+
+            <!-- PANEL 1: Konseling Online -->
+            <div id="panel-online" class="tab-panel">
+                <h2 class="section-title">Curhat Online</h2>
+                <p class="section-desc">Cocok kalau kamu ingin bercerita tanpa tatap muka. Boleh pakai nama samaran, kerahasiaan terjamin.</p>
+
+                <form id="form-online" class="counseling-form">
+                    <div class="form-group">
+                        <label for="online-nama">Nama / Nama Samaran</label>
+                        <input type="text" id="online-nama" placeholder="Contoh: Awan (boleh anonim)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="online-topik">Topik Pembahasan</label>
+                        <select id="online-topik" required>
+                            <option value="">-- Pilih Topik --</option>
+                            <option value="sekolah">Akademik &amp; Sekolah</option>
+                            <option value="pertemanan">Pertemanan &amp; Relasi</option>
+                            <option value="keluarga">Keluarga</option>
+                            <option value="karier">Perencanaan Masa Depan</option>
+                            <option value="kesehatan">Kesehatan Reproduksi</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="online-pesan">Cerita atau Pertanyaanmu</label>
+                        <textarea id="online-pesan" rows="5" placeholder="Tuliskan ceritamu di sini..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Kirim Pesan</button>
+                </form>
+
+                <!-- Wadah pesan konfirmasi dari JavaScript nanti -->
+                <div id="hasil-online" class="result-box" hidden></div>
+            </div>
+
+            <!-- PANEL 2: Konseling Langsung (Jadwal + Janji Temu) -->
+            <div id="panel-langsung" class="tab-panel" hidden>
+                <h2 class="section-title">Jadwal Konselor Sebaya</h2>
+                <p class="section-desc">Cek jadwal piket konselor di ruang PIK-R, lalu pilih waktu yang kosong untuk membuat janji temu.</p>
+
+                <!-- Daftar Jadwal Konselor -->
+                <div class="schedule-wrapper">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Jam</th>
+                                <th>Nama Konselor</th>
+                                <th>Tempat</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daftar-jadwal">
+                            <tr>
+                                <td>Senin</td>
+                                <td>10.00 - 11.30</td>
+                                <td>Konselor 1</td>
+                                <td>Ruang</td>
+                                <td><span class="status-badge">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>Rabu</td>
+                                <td>13.00 - 14.30</td>
+                                <td>Konselor 2</td>
+                                <td>Ruang</td>
+                                <td><span class="status-badge">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>Jumat</td>
+                                <td>09.30 - 11.00</td>
+                                <td>Konselor 3</td>
+                                <td>Ruang</td>
+                                <td><span class="status-badge">Tersedia</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Form Janji Temu -->
+                <h3 class="sub-title">Buat Janji Temu</h3>
+                <form id="form-janji" class="counseling-form">
+                    <div class="form-group">
+                        <label for="janji-nama">Nama Lengkap / Panggilan</label>
+                        <input type="text" id="janji-nama" placeholder="Masukkan namamu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji-kelas">Kelas</label>
+                        <input type="text" id="janji-kelas" placeholder="Contoh: X KL 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji-jadwal">Pilih Jadwal &amp; Konselor</label>
+                        <select id="janji-jadwal" required>
+                            <option value="">-- Pilih Jadwal --</option>
+                            <option value="Senin, 10.00 - 11.30 (Kak Nabila)">Senin, 10.00 - 11.30 — Kak Nabila</option>
+                            <option value="Rabu, 13.00 - 14.30 (Kak Rafi)">Rabu, 13.00 - 14.30 — Kak Rafi</option>
+                            <option value="Jumat, 09.30 - 11.00 (Kak Sinta)">Jumat, 09.30 - 11.00 — Kak Sinta</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji-tanggal">Tanggal Rencana Bertemu</label>
+                        <input type="date" id="janji-tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji-topik">Topik Singkat (Opsional)</label>
+                        <textarea id="janji-topik" rows="3" placeholder="Gambaran singkat yang ingin dibahas..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Konfirmasi Janji Temu</button>
+                </form>
+
+                <!-- Wadah tiket/konfirmasi janji temu dari JavaScript nanti -->
+                <div id="hasil-janji" class="result-box" hidden></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container footer-content">
+            <div>
+                <h3>PIK-R GenRe</h3>
+                <p>Salam GenRe! Sehat, Cerdas, Ceria.</p>
+            </div>
+            <div>
+                <h4>Kontak Kami</h4>
+                <p>Email: pikr@contohsekolah.sch.id</p>
+                <p>Instagram: @pikr.namasekolah</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PIK-R. Dibuat untuk edukasi dan konseling remaja.</p>
+        </div>
+    </footer>
+
+    <!-- File JavaScript disambungkan nanti -->
+    <script src="script.js"></script>
+</body>
+</html>
