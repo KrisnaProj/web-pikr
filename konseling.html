@@ -30,123 +30,53 @@
         </div>
     </section>
 
-    <!-- Pilihan Mode Konseling (Nanti diaktifkan dengan JS) -->
+    <!-- Kotak Ajakan & Tabel Jadwal -->
     <section class="section">
         <div class="container">
-            <div class="mode-tabs">
-                <button type="button" id="tab-online" class="tab-btn active">Konseling Online</button>
-                <button type="button" id="tab-langsung" class="tab-btn">Konseling Langsung &amp; Jadwal</button>
+            <div class="cta-konseling">
+                <h3>Siap Bercerita?</h3>
+                <p>Pilih layanan curhat online secara anonim atau atur jadwal bertemu langsung dengan konselor sebaya.</p>
+                <button type="button" id="buka-modal" class="btn-trigger">
+                    Mulai Konseling / Buat Janji
+                </button>
             </div>
 
-            <!-- PANEL 1: Konseling Online -->
-            <div id="panel-online" class="tab-panel">
-                <h2 class="section-title">Curhat Online</h2>
-                <p class="section-desc">Cocok kalau kamu ingin bercerita tanpa tatap muka. Boleh pakai nama samaran, kerahasiaan terjamin.</p>
-
-                <form id="form-online" class="counseling-form">
-                    <div class="form-group">
-                        <label for="online-nama">Nama / Nama Samaran</label>
-                        <input type="text" id="online-nama" placeholder="Contoh: Awan (boleh anonim)" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="online-topik">Topik Pembahasan</label>
-                        <select id="online-topik" required>
-                            <option value="">-- Pilih Topik --</option>
-                            <option value="sekolah">Akademik &amp; Sekolah</option>
-                            <option value="pertemanan">Pertemanan &amp; Relasi</option>
-                            <option value="keluarga">Keluarga</option>
-                            <option value="karier">Perencanaan Masa Depan</option>
-                            <option value="kesehatan">Kesehatan Reproduksi</option>
-                            <option value="lainnya">Lainnya</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="online-pesan">Cerita atau Pertanyaanmu</label>
-                        <textarea id="online-pesan" rows="5" placeholder="Tuliskan ceritamu di sini..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary full-width">Kirim Pesan</button>
-                </form>
-
-                <!-- Wadah pesan konfirmasi dari JavaScript nanti -->
-                <div id="hasil-online" class="result-box" hidden></div>
-            </div>
-
-            <!-- PANEL 2: Konseling Langsung (Jadwal + Janji Temu) -->
-            <div id="panel-langsung" class="tab-panel" hidden>
-                <h2 class="section-title">Jadwal Konselor Sebaya</h2>
-                <p class="section-desc">Cek jadwal piket konselor di ruang PIK-R, lalu pilih waktu yang kosong untuk membuat janji temu.</p>
-
-                <!-- Daftar Jadwal Konselor -->
-                <div class="schedule-wrapper">
-                    <table class="schedule-table">
-                        <thead>
-                            <tr>
-                                <th>Hari</th>
-                                <th>Jam</th>
-                                <th>Nama Konselor</th>
-                                <th>Tempat</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="daftar-jadwal">
-                            <tr>
-                                <td>Senin</td>
-                                <td>10.00 - 11.30</td>
-                                <td>Konselor 1</td>
-                                <td>Ruang</td>
-                                <td><span class="status-badge">Tersedia</span></td>
-                            </tr>
-                            <tr>
-                                <td>Rabu</td>
-                                <td>13.00 - 14.30</td>
-                                <td>Konselor 2</td>
-                                <td>Ruang</td>
-                                <td><span class="status-badge">Tersedia</span></td>
-                            </tr>
-                            <tr>
-                                <td>Jumat</td>
-                                <td>09.30 - 11.00</td>
-                                <td>Konselor 3</td>
-                                <td>Ruang</td>
-                                <td><span class="status-badge">Tersedia</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Form Janji Temu -->
-                <h3 class="sub-title">Buat Janji Temu</h3>
-                <form id="form-janji" class="counseling-form">
-                    <div class="form-group">
-                        <label for="janji-nama">Nama Lengkap / Panggilan</label>
-                        <input type="text" id="janji-nama" placeholder="Masukkan namamu" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="janji-kelas">Kelas</label>
-                        <input type="text" id="janji-kelas" placeholder="Contoh: X KL 1" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="janji-jadwal">Pilih Jadwal &amp; Konselor</label>
-                        <select id="janji-jadwal" required>
-                            <option value="">-- Pilih Jadwal --</option>
-                            <option value="Senin, 10.00 - 11.30 (Konselor 1)">Senin, 10.00 - 11.30 — Konselor 1</option>
-                            <option value="Rabu, 13.00 - 14.30 (Konselor 2)">Rabu, 13.00 - 14.30 — Konselor 2</option>
-                            <option value="Jumat, 09.30 - 11.00 (Konselor 3)">Jumat, 09.30 - 11.00 — Konselor 3</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="janji-tanggal">Tanggal Rencana Bertemu</label>
-                        <input type="date" id="janji-tanggal" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="janji-topik">Topik Singkat (Opsional)</label>
-                        <textarea id="janji-topik" rows="3" placeholder="Gambaran singkat yang ingin dibahas..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary full-width">Konfirmasi Janji Temu</button>
-                </form>
-
-                <!-- Wadah tiket/konfirmasi janji temu dari JavaScript nanti -->
-                <div id="hasil-janji" class="result-box" hidden></div>
+            <!-- Daftar Jadwal Konselor -->
+            <div class="schedule-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Jam</th>
+                            <th>Nama Konselor</th>
+                            <th>Tempat</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="daftar-jadwal">
+                        <tr>
+                            <td>Senin</td>
+                            <td>10.00 - 11.30</td>
+                            <td>Konselor 1</td>
+                            <td>Ruang</td>
+                            <td><span class="status-badge">Tersedia</span></td>
+                        </tr>
+                        <tr>
+                            <td>Rabu</td>
+                            <td>13.00 - 14.30</td>
+                            <td>Konselor 2</td>
+                            <td>Ruang</td>
+                            <td><span class="status-badge">Tersedia</span></td>
+                        </tr>
+                        <tr>
+                            <td>Jumat</td>
+                            <td>09.30 - 11.00</td>
+                            <td>Konselor 3</td>
+                            <td>Ruang</td>
+                            <td><span class="status-badge">Tersedia</span></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -169,7 +99,90 @@
         </div>
     </footer>
 
-    <!-- File JavaScript disambungkan nanti -->
+    <!-- Pop-up (Modal) Utuh dengan 2 Tab -->
+    <div id="modal-konseling" class="modal-overlay" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" id="tutup-modal" class="modal-close" aria-label="Tutup">&times;</button>
+
+            <div class="modal-header">
+                <h3 id="modal-title">Layanan Konseling PIK-R</h3>
+                <p class="modal-subtitle">Pilih layanan yang kamu butuhkan. Identitas dan ceritamu dijaga kerahasiaannya.</p>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="modal-tabs" role="tablist">
+                <button type="button" id="tab-online" class="tab-btn active" role="tab" aria-selected="true">
+                    Curhat Online
+                </button>
+                <button type="button" id="tab-langsung" class="tab-btn" role="tab" aria-selected="false">
+                    Janji Temu
+                </button>
+            </div>
+
+            <!-- Panel 1: Curhat Online -->
+            <div id="panel-online" class="tab-panel">
+                <form id="form-online">
+                    <div class="form-group">
+                        <label for="online-nama">Nama / Nama Samaran</label>
+                        <input type="text" id="online-nama" placeholder="Boleh pakai nama samaran" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="online-topik">Topik Curhat</label>
+                        <select id="online-topik" required>
+                            <option value="">-- Pilih Topik --</option>
+                            <option value="sekolah">Masalah Sekolah &amp; Belajar</option>
+                            <option value="pertemanan">Pertemanan &amp; Percintaan</option>
+                            <option value="keluarga">Keluarga</option>
+                            <option value="mental">Kesehatan Mental &amp; Stres</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="online-pesan">Ceritamu</label>
+                        <textarea id="online-pesan" rows="4" placeholder="Tulis apa yang sedang kamu rasakan..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Kirim Curhat ke Email PIK-R</button>
+                </form>
+                <div id="hasil-online" class="hasil-box" hidden></div>
+            </div>
+
+            <!-- Panel 2: Janji Temu Langsung -->
+            <div id="panel-langsung" class="tab-panel" hidden>
+                <form id="form-janji">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="janji-nama">Nama Lengkap / Panggilan</label>
+                            <input type="text" id="janji-nama" placeholder="Masukkan namamu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="janji-kelas">Kelas</label>
+                            <input type="text" id="janji-kelas" placeholder="Contoh: X KL 1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji-jadwal">Pilih Jadwal &amp; Konselor</label>
+                        <select id="janji-jadwal" required>
+                            <option value="">-- Pilih Jadwal --</option>
+                            <option value="Senin, 10.00 - 11.30 (Konselor 1)">Senin, 10.00 - 11.30 — Konselor 1</option>
+                            <option value="Rabu, 13.00 - 14.30 (Konselor 2)">Rabu, 13.00 - 14.30 — Konselor 2</option>
+                            <option value="Jumat, 09.30 - 11.00 (Konselor 3)">Jumat, 09.30 - 11.00 — Konselor 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji-tanggal">Tanggal Rencana Bertemu</label>
+                        <input type="date" id="janji-tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="janji-topik">Topik Singkat (Opsional)</label>
+                        <textarea id="janji-topik" rows="2" placeholder="Gambaran singkat yang ingin dibahas..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Konfirmasi Janji Temu</button>
+                </form>
+                <div id="hasil-janji" class="hasil-box" hidden></div>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>

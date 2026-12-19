@@ -424,3 +424,279 @@ footer {
 [hidden] {
     display: none !important;
 }
+
+.cta-konseling {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.cta-konseling h3 {
+    margin: 0 0 0.5rem;
+    color: #0f172a;
+}
+
+.cta-konseling p {
+    margin: 0 0 1.25rem;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   KOTAK AJAKAN (CTA) DI HALAMAN KONSELING
+   ========================================== */
+.cta-konseling {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.cta-konseling h3 {
+    margin: 0 0 0.5rem;
+    color: #0f172a;
+}
+
+.cta-konseling p {
+    margin: 0 0 1.25rem;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* Tombol Pemicu Pop-up */
+.btn-trigger {
+    padding: 0.8rem 1.5rem;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-trigger:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   MODAL POP-UP KONSELING
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+/* Wajib ada agar hidden tetap menyembunyikan modal */
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.75rem;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+    animation: modalMuncul 0.22s ease-out;
+}
+
+@keyframes modalMuncul {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: none;
+    font-size: 1.35rem;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.modal-header {
+    padding-right: 2.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.modal-header h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    color: #0f172a;
+}
+
+.modal-subtitle {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+/* Segmented Tabs di dalam Pop-up */
+.modal-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+    background: #f1f5f9;
+    padding: 0.3rem;
+    border-radius: 12px;
+    margin-bottom: 1.3rem;
+}
+
+.tab-btn {
+    border: none;
+    background: transparent;
+    padding: 0.6rem 0.8rem;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tab-btn.active {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.tab-panel[hidden] {
+    display: none !important;
+}
+
+/* Form di dalam Modal */
+.modal-box .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+@media (max-width: 480px) {
+    .modal-box .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.modal-box .form-group {
+    margin-bottom: 0.95rem;
+}
+
+.modal-box .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: #334155;
+}
+
+.modal-box .form-group input,
+.modal-box .form-group select,
+.modal-box .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.8rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.modal-box .form-group input:focus,
+.modal-box .form-group select:focus,
+.modal-box .form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.78rem;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.25rem;
+    transition: background 0.15s ease;
+}
+
+.btn-submit:hover {
+    background: #1d4ed8;
+}
+
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Kotak Hasil Setelah Kirim */
+.hasil-box {
+    margin-top: 1.1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    font-size: 0.88rem;
+    color: #1e3a8a;
+}
+
+.hasil-box[hidden] {
+    display: none !important;
+}
+
+.hasil-box h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+.hasil-box p {
+    margin: 0.25rem 0;
+}
