@@ -1,11 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Ganti alamat email di bawah dengan email asli PIK-R & konselor
+    // Ganti dengan email asli PIK-R
     const EMAIL_PIKR = "email-pikr@gmail.com";
-    const EMAIL_KONSELOR = {
-        "Senin, 10.00 - 11.30 (Konselor 1)": "krisnaharsya955@gmail.com",
-        "Rabu, 13.00 - 14.30 (Konselor 2)": "konselor2@gmail.com",
-        "Jumat, 09.30 - 11.00 (Konselor 3)": "konselor3@gmail.com"
-    };
 
     // Pengaman anti-XSS sebelum menampilkan teks ke halaman
     function escapeHTML(str) {
@@ -46,7 +41,82 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================
-    // 1. BUKA & TUTUP MODAL
+    // 1. DATA 25 KONSELOR
+    // ==========================
+    // Tinggal edit nama, hari, jam, tempat, status, dan email di sini
+    const DATA_KONSELOR = [
+        { nama: "Konselor 1",  hari: "Senin",  jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "konselor1@gmail.com" },
+        { nama: "Konselor 2",  hari: "Senin",  jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor2@gmail.com" },
+        { nama: "Konselor 3",  hari: "Selasa", jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor3@gmail.com" },
+        { nama: "Konselor 4",  hari: "Selasa", jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor4@gmail.com" },
+        { nama: "Konselor 5",  hari: "Rabu",   jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "konselor5@gmail.com" },
+        { nama: "Konselor 6",  hari: "Rabu",   jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor6@gmail.com" },
+        { nama: "Konselor 7",  hari: "Kamis",  jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor7@gmail.com" },
+        { nama: "Konselor 8",  hari: "Kamis",  jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor8@gmail.com" },
+        { nama: "Konselor 9",  hari: "Jumat",  jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor9@gmail.com" },
+        { nama: "Konselor 10", hari: "Senin",  jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "konselor10@gmail.com" },
+        { nama: "Konselor 11", hari: "Senin",  jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor11@gmail.com" },
+        { nama: "Konselor 12", hari: "Selasa", jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor12@gmail.com" },
+        { nama: "Konselor 13", hari: "Selasa", jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor13@gmail.com" },
+        { nama: "Konselor 14", hari: "Rabu",   jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "konselor14@gmail.com" },
+        { nama: "Konselor 15", hari: "Rabu",   jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor15@gmail.com" },
+        { nama: "Konselor 16", hari: "Kamis",  jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor16@gmail.com" },
+        { nama: "Konselor 17", hari: "Kamis",  jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor17@gmail.com" },
+        { nama: "Konselor 18", hari: "Jumat",  jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor18@gmail.com" },
+        { nama: "Konselor 19", hari: "Senin",  jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "konselor19@gmail.com" },
+        { nama: "Konselor 20", hari: "Senin",  jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor20@gmail.com" },
+        { nama: "Konselor 21", hari: "Selasa", jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor21@gmail.com" },
+        { nama: "Konselor 22", hari: "Selasa", jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor22@gmail.com" },
+        { nama: "Konselor 23", hari: "Rabu",   jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "konselor23@gmail.com" },
+        { nama: "Konselor 24", hari: "Kamis",  jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor24@gmail.com" },
+        { nama: "Konselor 25", hari: "Jumat",  jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor25@gmail.com" }
+    ];
+
+    // Otomatis isi EMAIL_KONSELOR, tabel jadwal, dan dropdown di pop-up
+    const EMAIL_KONSELOR = {};
+    const tbodyJadwal = document.getElementById("daftar-jadwal");
+    const selectJadwal = document.getElementById("janji-jadwal");
+
+    if (tbodyJadwal) tbodyJadwal.innerHTML = "";
+    if (selectJadwal) selectJadwal.innerHTML = '<option value="">-- Pilih Jadwal --</option>';
+
+    if (typeof DATA_KONSELOR !== "undefined") {
+        const daftarTidakTersedia = typeof TIDAK_TERSEDIA !== "undefined" ? TIDAK_TERSEDIA : [];
+
+        DATA_KONSELOR.forEach(function (k) {
+            const label = `${k.hari}, ${k.jam} (${k.nama})`;
+            const tersedia = !daftarTidakTersedia.includes(k.nama);
+            const statusTeks = tersedia ? "Tersedia" : "Tidak Tersedia";
+            const badgeClass = tersedia ? "status-badge" : "status-badge status-penuh";
+
+            EMAIL_KONSELOR[label] = k.email || EMAIL_PIKR;
+
+            if (tbodyJadwal) {
+                tbodyJadwal.innerHTML += `
+                    <tr>
+                        <td>${escapeHTML(k.hari)}</td>
+                        <td>${escapeHTML(k.jam)}</td>
+                        <td>${escapeHTML(k.nama)}</td>
+                        <td>${escapeHTML(k.tempat)}</td>
+                        <td><span class="${badgeClass}">${statusTeks}</span></td>
+                    </tr>
+                `;
+            }
+
+            if (selectJadwal) {
+                const option = document.createElement("option");
+                option.value = label;
+                option.textContent = tersedia
+                    ? `${k.hari}, ${k.jam} — ${k.nama}`
+                    : `${k.hari}, ${k.jam} — ${k.nama} (Tidak Tersedia)`;
+                option.disabled = !tersedia;
+                selectJadwal.appendChild(option);
+            }
+        });
+    }
+
+    // ==========================
+    // 2. BUKA & TUTUP MODAL
     // ==========================
     const modal = document.getElementById("modal-konseling");
     const btnBuka = document.getElementById("buka-modal");
@@ -76,7 +146,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================
-    // 2. PINDAH TAB DI DALAM MODAL
+    // 3. PINDAH TAB DI DALAM MODAL
     // ==========================
     const tabOnline = document.getElementById("tab-online");
     const tabLangsung = document.getElementById("tab-langsung");
@@ -108,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================
-    // 3. SUBMIT FORM CURHAT ONLINE
+    // 4. SUBMIT FORM CURHAT ONLINE
     // ==========================
     const formOnline = document.getElementById("form-online");
     const hasilOnline = document.getElementById("hasil-online");
@@ -157,7 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================
-    // 4. SUBMIT FORM JANJI TEMU
+    // 5. SUBMIT FORM JANJI TEMU
     // ==========================
     const formJanji = document.getElementById("form-janji");
     const hasilJanji = document.getElementById("hasil-janji");
