@@ -868,3 +868,811 @@ footer {
 .logo .logo-accent {
     color: var(--primary);
 }
+
+/* === TOMBOL DARK MODE === */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-soft, #e2e8f0);
+    border-radius: 999px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    background: rgba(148, 163, 184, 0.15);
+    transform: scale(1.05);
+}
+
+/* Grup kanan navbar (ikon tema + hamburger di HP) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* === TEMA GELAP === */
+[data-theme="dark"] {
+    --white: #1e293b;
+    --bg: #0f172a;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-soft: #334155;
+    --primary-dark: #f8fafc;
+}
+
+[data-theme="dark"] body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+/* Navbar, section, hero, dan footer */
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .nav-links.open {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] section,
+[data-theme="dark"] .hero,
+[data-theme="dark"] .program,
+[data-theme="dark"] .tentang,
+[data-theme="dark"] footer,
+[data-theme="dark"] .footer {
+    background: #0f172a !important;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .tentang,
+[data-theme="dark"] .about {
+    background: #111827 !important;
+}
+
+/* Semua jenis kartu & modal */
+[data-theme="dark"] .card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .about-card,
+[data-theme="dark"] .highlight-card,
+[data-theme="dark"] .program-card,
+[data-theme="dark"] .artikel-card,
+[data-theme="dark"] .profil-card,
+[data-theme="dark"] .konselor-card,
+[data-theme="dark"] .modal-content {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* Teks, link navbar, dan ikon hamburger */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] footer h3,
+[data-theme="dark"] footer h4,
+[data-theme="dark"] .hero h1,
+[data-theme="dark"] .hero h2 {
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] .hero p,
+[data-theme="dark"] .section-subtitle,
+[data-theme="dark"] footer p,
+[data-theme="dark"] footer a {
+    color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .nav-links a {
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .nav-toggle span {
+    background: #f1f5f9;
+}
+
+/* Input form */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+/* === FIX MODAL / POP-UP KONSELING === */
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .modal-box,
+[data-theme="dark"] .modal-dialog,
+[data-theme="dark"] .modal-card {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* Label, deskripsi, & judul di dalam modal */
+[data-theme="dark"] .modal-content h2,
+[data-theme="dark"] .modal-content h3,
+[data-theme="dark"] .modal-content label,
+[data-theme="dark"] .modal-box label {
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] .modal-content p,
+[data-theme="dark"] .modal-box p {
+    color: #cbd5e1 !important;
+}
+
+/* Input, select, textarea di dalam modal */
+[data-theme="dark"] .modal-content input,
+[data-theme="dark"] .modal-content select,
+[data-theme="dark"] .modal-content textarea,
+[data-theme="dark"] .modal-box input,
+[data-theme="dark"] .modal-box select,
+[data-theme="dark"] .modal-box textarea {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #334155 !important;
+}
+
+/* Tombol close (x) */
+[data-theme="dark"] .modal-close,
+[data-theme="dark"] .close-modal,
+[data-theme="dark"] .btn-close {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] .modal-tabs {
+    background-color: #0f172a !important;
+    border: 1px solid #334155 !important;
+}
+
+/* Tab switcher (Curhat Online / Janji Temu) */
+[data-theme="dark"] .tab-btn,
+[data-theme="dark"] .modal-tab {
+    background-color: #0f172a !important;
+    color: #cbd5e1 !important;
+    border-color: #475569 !important;
+}
+
+[data-theme="dark"] .tab-btn.active,
+[data-theme="dark"] .modal-tab.active {
+    background-color: #e11d48 !important;
+    color: #ffffff !important;
+    border-color: #e11d48 !important;
+}
+
+/* Fix background putih di sisi kiri-kanan header */
+[data-theme="dark"] header,
+[data-theme="dark"] .header {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+/* Fix hover & active link di navbar - aksen merah */
+[data-theme="dark"] .nav-links a:hover,
+[data-theme="dark"] .nav-links a.active {
+    background-color: var(--primary, #e11d48) !important;
+    color: #ffffff !important;
+}
+/* Fix tombol di hero biar jelas terbaca */
+[data-theme="dark"] .btn-primary {
+    background-color: #e11d48 !important; /* merah aksen PIK-R, ganti sesuai selera */
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .btn-outline {
+    background-color: transparent !important;
+    color: #f8fafc !important;
+    border: 1.5px solid #94a3b8 !important;
+}
+
+/* === FIX KONSELING.HTML === */
+/* Header tabel */
+[data-theme="dark"] table thead,
+[data-theme="dark"] table th {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+[data-theme="dark"] table td {
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Badge status di tabel */
+[data-theme="dark"] .status,
+[data-theme="dark"] .status-badge,
+[data-theme="dark"] .badge-available,
+[data-theme="dark"] .badge-unavailable,
+[data-theme="dark"] .badge {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* === FIX ARTIKEL.HTML === */
+/* Badge kategori di kartu artikel */
+[data-theme="dark"] .artikel-kategori,
+[data-theme="dark"] .artikel-tag,
+[data-theme="dark"] .kategori,
+[data-theme="dark"] .tag,
+[data-theme="dark"] .pill {
+    background-color: rgba(225, 29, 72, 0.25) !important;
+    color: #fda4af !important;
+}
+
+/* Tombol Baca -> di kartu artikel */
+[data-theme="dark"] .artikel-card a,
+[data-theme="dark"] .btn-baca,
+[data-theme="dark"] .read-more {
+    color: #fda4af !important;
+
+}
+
+/* Tombol Baca -> saat di-hover (merah solid, teks putih) */
+[data-theme="dark"] .artikel-card a:hover,
+[data-theme="dark"] .btn-baca:hover,
+[data-theme="dark"] .read-more:hover {
+    background-color: #e11d48 !important;
+    color: #ffffff !important;
+    border-color: #e11d48 !important;
+}
+
+/* === FIX PROFIL.HTML === */
+/* Lingkaran foto placeholder */
+[data-theme="dark"] .anggota-placeholder {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #cbd5e1 !important;
+}
+
+/* Badge jabatan di bawah nama anggota */
+[data-theme="dark"] .anggota-jabatan {
+    background-color: rgba(225, 29, 72, 0.2) !important;
+    color: #fda4af !important;
+    border: 1px solid rgba(225, 29, 72, 0.35) !important;
+}
+
+/* Pastikan nama anggota tetap terang */
+[data-theme="dark"] .anggota-nama {
+    color: #f8fafc !important;
+}
+
+/* === FIX KONSELING.HTML === */
+/* Header & isi tabel */
+[data-theme="dark"] table thead,
+[data-theme="dark"] table th {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+[data-theme="dark"] .cta-konseling {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .cta-konseling h2,
+[data-theme="dark"] .cta-konseling h3 {
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] .cta-konseling p {
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] table td {
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Fix baris tabel saat di-hover (jangan jadi putih) */
+[data-theme="dark"] tbody tr:hover,
+[data-theme="dark"] tbody tr:hover td {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* Badge status - Tersedia (Hijau) & Tidak Tersedia (Merah) */
+[data-theme="dark"] .badge-available,
+[data-theme="dark"] .tersedia,
+[data-theme="dark"] .status-tersedia {
+    background-color: rgba(34, 197, 94, 0.2) !important;
+    color: #4ade80 !important;
+    border: 1px solid rgba(34, 197, 94, 0.4) !important;
+}
+
+[data-theme="dark"] .badge-unavailable,
+[data-theme="dark"] .tidak-tersedia,
+[data-theme="dark"] .status-tidak-tersedia {
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Fix tombol kirim (submit) di modal & hover-nya */
+[data-theme="dark"] .modal-box button[type="submit"],
+[data-theme="dark"] .modal-content button[type="submit"],
+[data-theme="dark"] .modal-box .btn-primary,
+[data-theme="dark"] .modal-content .btn-primary {
+    background-color: #e11d48 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+[data-theme="dark"] .modal-box button[type="submit"]:hover,
+[data-theme="dark"] .modal-content button[type="submit"]:hover,
+[data-theme="dark"] .modal-box .btn-primary:hover,
+[data-theme="dark"] .modal-content .btn-primary:hover {
+    background-color: #be123c !important; /* merah lebih gelap saat di-hover */
+    color: #ffffff !important;
+}
+
+/* === PINDAH TOMBOL NIGHT/DAY KE POJOK KANAN === */
+.navbar,
+nav {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.nav-links {
+    margin-left: auto !important;
+}
+
+.theme-toggle,
+#theme-toggle,
+.dark-mode-toggle,
+#dark-mode-toggle {
+    order: 99 !important;
+    margin-left: 1rem !important;
+}
+
+/* === PAKET ANIMASI GLOBAL PIK-R === */
+
+/* 1. Transisi halus saat ganti Dark / Light Mode */
+body,
+header,
+.navbar,
+.anggota-card,
+.artikel-card,
+.cta-konseling,
+.modal-box,
+.modal-content,
+.modal-tabs,
+table th,
+table td,
+button,
+input,
+select,
+textarea {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* 2. Keyframes dasar */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes fadeInBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 3. Animasi masuk saat halaman dibuka */
+main,
+.hero,
+.section-title,
+.section-desc,
+.cta-konseling {
+    animation: fadeSlideUp 0.5s ease both;
+}
+
+.anggota-card,
+.artikel-card {
+    animation: fadeSlideUp 0.55s ease both;
+}
+
+/* 4. Efek hover kartu (terangkat halus + glow merah tipis di Dark Mode) */
+.anggota-card,
+.artikel-card {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.anggota-card:hover,
+.artikel-card:hover {
+    transform: translateY(-5px);
+}
+
+[data-theme="dark"] .anggota-card:hover,
+[data-theme="dark"] .artikel-card:hover {
+    border-color: rgba(225, 29, 72, 0.5) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4),
+                0 0 16px rgba(225, 29, 72, 0.12) !important;
+}
+
+/* 5. Animasi pop-up modal konseling */
+.modal-overlay {
+    animation: fadeInBackdrop 0.2s ease both;
+}
+
+.modal-box,
+.modal-content {
+    animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 6. Animasi tekan tombol & hover link navbar */
+button:active,
+.btn-primary:active,
+.btn-baca:active,
+.tab-btn:active {
+    transform: scale(0.96);
+}
+
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: #e11d48;
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* 7. Aman untuk pengguna yang mematikan animasi di pengaturan HP/OS */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* === HOVER POP KHUSUS KARTU PROFIL === */
+.anggota-card {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease,
+                border-color 0.3s ease,
+                background-color 0.25s ease !important;
+}
+
+.anggota-card:hover {
+    transform: translateY(-8px) scale(1.03) !important;
+    z-index: 2;
+}
+
+/* Efek glow & border merah lebih tegas di Dark Mode */
+[data-theme="dark"] .anggota-card:hover {
+    border-color: #e11d48 !important;
+    background-color: #243247 !important;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55),
+                0 0 22px rgba(225, 29, 72, 0.28) !important;
+}
+
+/* Foto placeholder ikut zoom & ring merah saat kartu di-hover */
+.anggota-card .anggota-placeholder {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.anggota-card:hover .anggota-placeholder {
+    transform: scale(1.08);
+    border-color: #e11d48 !important;
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.2);
+}
+
+/* Badge jabatan ikut nyala tipis saat kartu di-hover */
+.anggota-card .anggota-jabatan {
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+[data-theme="dark"] .anggota-card:hover .anggota-jabatan {
+    background-color: #e11d48 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* === SCROLL REVEAL (STAGGERED ANIMATION) === */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Matikan animasi load lama supaya tidak bentrok dengan scroll reveal */
+.anggota-card.reveal,
+.artikel-card.reveal,
+.cta-konseling.reveal {
+    animation: none !important;
+}
+
+/* === TOMBOL BACK TO TOP === */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background-color: #e11d48;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.9);
+    transition: opacity 0.25s ease,
+                visibility 0.25s ease,
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.back-to-top:hover {
+    background-color: #be123c;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 24px rgba(225, 29, 72, 0.45);
+}
+
+.back-to-top:active {
+    transform: scale(0.94);
+}
+
+[data-theme="dark"] .back-to-top {
+    background-color: #e11d48;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45),
+                0 0 14px rgba(225, 29, 72, 0.3);
+}
+
+/* Sedikit lebih kecil & rapat di layar HP */
+@media (max-width: 600px) {
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.05rem;
+    }
+}
+
+/* === PAGE TRANSITION & PRELOADER === */
+.page-preloader {
+    position: fixed;
+    inset: 0;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+[data-theme="dark"] .page-preloader {
+    background-color: #0f172a;
+}
+
+.page-preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid rgba(225, 29, 72, 0.2);
+    border-top-color: #e11d48;
+    border-radius: 50%;
+    animation: preloaderSpin 0.7s linear infinite;
+}
+
+@keyframes preloaderSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Fade out halus saat pindah halaman */
+body.page-leaving {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* === POP-UP DETAIL ANGGOTA (PROFIL.HTML) === */
+.anggota-card {
+    cursor: pointer;
+}
+
+.anggota-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.anggota-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.anggota-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    transform: scale(0.92) translateY(12px);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anggota-modal-overlay.show .anggota-modal-box {
+    transform: scale(1) translateY(0);
+}
+
+[data-theme="dark"] .anggota-modal-box {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+.anggota-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background-color: #f1f5f9;
+    color: #334155;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.anggota-modal-close:hover {
+    background-color: #e11d48;
+    border-color: #e11d48;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .anggota-modal-close {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+.anggota-modal-avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    border: 3px solid #e11d48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #e11d48;
+    background-color: rgba(225, 29, 72, 0.1);
+    overflow: hidden;
+}
+
+.anggota-modal-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.anggota-modal-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    color: #0f172a;
+}
+
+[data-theme="dark"] .anggota-modal-name {
+    color: #f8fafc !important;
+}
+
+.anggota-modal-role {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: #e11d48;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.anggota-modal-extra {
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0;
+}
+
+[data-theme="dark"] .anggota-modal-extra {
+    color: #cbd5e1 !important;
+}
