@@ -4,7 +4,7 @@ const DATA_ARTIKEL = [
         judul: "Mengenal Lebih Dekat PIK-R Skaniga: Ruang Aman untuk Remaja SMK Negeri 3 Magelang",
         kategori: "Info PIK-R",
         tanggal: "20 Des 2026",
-        gambar: "asset/Screenshot_2025-04-30_18_10_22.png",
+        gambar: "asset/IMG_20261220_085948(1).jpg",
         ringkasan: "Apa sih sebenarnya PIK-R Skaniga itu, ngapain aja kegiatannya, dan kenapa kamu nggak perlu ragu buat bergabung atau curhat di sini?",
         isi: `
             <p>Buat sebagian siswa, mendengar nama <strong>PIK-R Skaniga</strong> mungkin masih terdengar agak asing atau langsung terpikir soal "ruang BK". Padahal, keduanya berbeda. PIK-R Skaniga adalah singkatan dari <strong>Pusat Informasi dan Konseling Remaja SMK Negeri 3 Magelang</strong>—sebuah wadah yang dikelola dari remaja, oleh remaja, dan untuk remaja.</p>
@@ -34,7 +34,7 @@ const DATA_ARTIKEL = [
         judul: "Stop Bullying! Ciptakan Sekolah yang Aman dan Nyaman untuk Semua",
         kategori: "Anti Bullying",
         tanggal: "20 Des 2026",
-        gambar: "asset/Screenshot_2025-04-30_18_10_22.png",
+        gambar: "asset/bully.webp",
         ringkasan: "Bullying nggak selalu soal fisik. Kenali bentuk-bentuknya, dampaknya, dan apa yang bisa kita lakukan bersama untuk menghentikannya.",
         isi: `
             <p>Kadang ada hal yang dianggap "cuma bercanda" oleh pelakunya, tapi meninggalkan luka mendalam bagi penerimanya. Itulah mengapa penting bagi kita untuk memahami apa itu <strong>bullying (perundungan)</strong> dan memastikan lingkungan SMK Negeri 3 Magelang tetap menjadi tempat yang aman buat semua siswa.</p>
