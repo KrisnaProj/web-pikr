@@ -4,20 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Layanan Konseling | PIK-R Skaniga</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
     <!-- Navbar -->
     <header>
         <nav class="navbar">
-            <div class="logo">PIK-R <span>GenRe</span></div>
+            <div class="logo">
+                <img src="asset/logo-smk.png" alt="Logo SMK Negeri 3 Magelang" class="nav-logo-img">
+                <span>PIK-R <span class="logo-accent">Skaniga</span></span>
+            </div>
+            <button type="button" class="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
             <ul class="nav-links">
                 <li><a href="index.html">Beranda</a></li>
-                <li><a href="index.html#tentang">Tentang</a></li>
+                <li><a href="profil.html">Profil</a></li>
                 <li><a href="index.html#program">Program</a></li>
                 <li><a href="konseling.html" class="active">Konseling</a></li>
-                <li><a href="index.html#kontak">Kontak</a></li>
+                <li><a href="artikel.html">Artikel</a></li>
             </ul>
         </nav>
     </header>
@@ -26,7 +35,7 @@
     <section class="hero hero-small">
         <div class="hero-content">
             <h1>Layanan Konseling Remaja</h1>
-            <p>Pilih cara bercerita yang paling nyaman buatmu: kirim pesan online atau buat janji temu langsung dengan konselor sebaya.</p>
+            <p>Pilih cara bercerita yang paling nyaman buatmu : kirim pesan online atau buat janji temu langsung dengan konselor sebaya.</p>
         </div>
     </section>
 
@@ -159,6 +168,7 @@
         </div>
     </div>
     <script src="konselor.js?v=1"></script>
+        <script src="navbar.js?v=1"></script>
     <script src="script.js?v=4"></script>
 </body>
 </html>

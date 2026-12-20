@@ -4,20 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PIK-R | Pusat Informasi dan Konseling Remaja</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
     <!-- Navbar -->
     <header>
         <nav class="navbar">
-            <div class="logo">PIK-R <span>Skaniga</span></div>
+           <div class="logo">
+                <img src="asset/logo-smk.png" alt="Logo SMK Negeri 3 Magelang" class="nav-logo-img">
+                <span>PIK-R <span class="logo-accent">Skaniga</span></span>
+            </div>
+
+            <button type="button" class="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
             <ul class="nav-links">
                 <li><a href="#beranda">Beranda</a></li>
-                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="profil.html">Profil</a></li>
                 <li><a href="#program">Program</a></li>
                 <li><a href="konseling.html">Konseling</a></li>
-                <li><a href="#kontak">Kontak</a></li>
+                <li><a href="artikel.html">Artikel</a></li>
             </ul>
         </nav>
     </header>
@@ -97,6 +107,6 @@
             <p>&copy; 2026 PIK-R. Dibuat untuk edukasi dan konseling remaja.</p>
         </div>
     </footer>
-
+    <script src="navbar.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel - PIK-R GenRe</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="artikel.css?v=2">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+         <div class="logo">
+                <img src="asset/logo-smk.png" alt="Logo SMK Negeri 3 Magelang" class="nav-logo-img">
+                <span>PIK-R <span class="logo-accent">Skaniga</span></span>
+            </div>
+            
+            <button type="button" class="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                 <li><a href="profil.html">Profil</a></li>
+                <li><a href="index.html#program">Program</a></li>
+                <li><a href="konseling.html">Konseling</a></li>
+                <li><a href="artikel.html" class="active">Artikel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero hero-small">
+        <div class="hero-content">
+            <h1>Artikel Remaja</h1>
+            <p>Kumpulan bacaan seputar kesehatan mental, pergaulan sehat, dan info PIK-R.</p>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container">
+            <div id="daftar-artikel" class="artikel-grid"></div>
+        </div>
+    </main>
+
+    <!-- Pop-up Baca Artikel -->
+    <div id="modal-artikel" class="modal-overlay" hidden>
+        <div class="modal-box artikel-modal">
+            <button type="button" id="tutup-artikel" class="modal-close" aria-label="Tutup">&times;</button>
+            <span id="baca-kategori" class="artikel-kategori"></span>
+            <h2 id="baca-judul"></h2>
+            <p id="baca-tanggal" class="artikel-tanggal"></p>
+            <div id="baca-isi" class="artikel-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3>PIK-R GenRe</h3>
+                <p>Ruang aman untuk informasi dan konseling remaja.</p>
+            </div>
+            <div>
+                <h4>Kontak Kami</h4>
+                <p>Email: pikr@email.sch.id</p>
+                <p>Instagram: @pik.rskaniga</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PIK-R GenRe. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="artikel-data.js?v=1"></script>
+        <script src="navbar.js?v=1"></script>
+    <script src="artikel.js?v=1"></script>
+</body>
+</html>
