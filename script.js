@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     // Ganti dengan email asli PIK-R
-    const EMAIL_PIKR = "email-pikr@gmail.com";
+    const EMAIL_PIKR = "pikrskaniga003@gmail.com";
 
     // Pengaman anti-XSS sebelum menampilkan teks ke halaman
     function escapeHTML(str) {
@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================
     // Tinggal edit nama, hari, jam, tempat, status, dan email di sini
     const DATA_KONSELOR = [
-        { nama: "Konselor 1",  hari: "Senin",  jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "konselor1@gmail.com" },
+        { nama: "Konselor 1",  hari: "Senin",  jam: "10.00 - 11.30", tempat: "Ruang", status: "Tersedia", email: "krisnaharsya955.com" },
         { nama: "Konselor 2",  hari: "Senin",  jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor2@gmail.com" },
         { nama: "Konselor 3",  hari: "Selasa", jam: "09.30 - 11.00", tempat: "Ruang", status: "Tersedia", email: "konselor3@gmail.com" },
         { nama: "Konselor 4",  hari: "Selasa", jam: "13.00 - 14.30", tempat: "Ruang", status: "Tersedia", email: "konselor4@gmail.com" },

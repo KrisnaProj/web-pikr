@@ -1676,3 +1676,955 @@ body.page-leaving {
 [data-theme="dark"] .anggota-modal-extra {
     color: #cbd5e1 !important;
 }
+
+/* === AURORA FLOATING GLOW BACKGROUND === */
+.aurora-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.22;
+    will-change: transform;
+}
+
+/* Light Mode — lembut & bersih */
+.aurora-blob-1 {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    left: -100px;
+    background: #e11d48;
+    animation: auroraFloat1 14s ease-in-out infinite alternate;
+}
+
+.aurora-blob-2 {
+    width: 380px;
+    height: 380px;
+    top: 20%;
+    right: -120px;
+    background: #8b5cf6;
+    animation: auroraFloat2 18s ease-in-out infinite alternate;
+}
+
+.aurora-blob-3 {
+    width: 340px;
+    height: 340px;
+    bottom: -100px;
+    left: 30%;
+    background: #f43f5e;
+    animation: auroraFloat3 16s ease-in-out infinite alternate;
+}
+
+/* Dark Mode — lebih dramatis & glowing */
+[data-theme="dark"] .aurora-blob {
+    opacity: 0.3;
+    filter: blur(95px);
+}
+
+[data-theme="dark"] .aurora-blob-2 {
+    background: #6d28d9;
+}
+
+@keyframes auroraFloat1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(90px, 70px) scale(1.18); }
+}
+
+@keyframes auroraFloat2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-80px, 90px) scale(1.12); }
+}
+
+@keyframes auroraFloat3 {
+    0% { transform: translate(0, 0) scale(1.05); }
+    100% { transform: translate(70px, -60px) scale(0.95); }
+}
+
+/* Sedikit dikecilkan di layar HP agar tetap rapi */
+@media (max-width: 600px) {
+    .aurora-blob {
+        filter: blur(65px);
+    }
+    .aurora-blob-1 { width: 260px; height: 260px; }
+    .aurora-blob-2 { width: 240px; height: 240px; }
+    .aurora-blob-3 { width: 220px; height: 220px; }
+}
+
+/* === AKSEN HERO / BANNER MERAH BIAR NGGAK POLOS === */
+.hero {
+    position: relative;
+    overflow: hidden;
+    /* Gradasi merah biar ada dimensi, bukan 1 warna datar */
+    background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #fb7185 100%);
+    z-index: 1;
+}
+
+/* Dark Mode: merah sedikit lebih dalam biar elegan */
+[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #881337 0%, #be123c 55%, #e11d48 100%);
+}
+
+/* Aksen 1: Motif titik-titik halus transparan */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Aksen 2: Lingkaran glow lembut di pojok kanan atas */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    top: -110px;
+    right: -90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Pastikan teks & tombol tetap di atas aksen */
+.hero > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* === WAVE DIVIDER HERO === */
+.hero {
+    position: relative;
+    padding-bottom: 5rem; /* Biar tombol/teks hero nggak ketutup gelombang */
+}
+
+.wave-divider {
+    position: absolute;
+    bottom: -1px; /* Mencegah garis celah tipis 1px di beberapa browser */
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 68px;
+}
+
+/* Light Mode — samakan dengan warna background body */
+.wave-divider path {
+    fill: #ffffff;
+    transition: fill 0.3s ease;
+}
+
+/* Dark Mode — samakan dengan warna background gelap body */
+[data-theme="dark"] .wave-divider path {
+    fill: #0f172a;
+}
+
+/* Sedikit lebih tipis di layar HP biar proporsional */
+@media (max-width: 600px) {
+    .wave-divider svg {
+        height: 42px;
+    }
+}
+
+/* 1. Pastikan aurora di belakang seluruh konten, tapi di atas warna dasar body */
+.aurora-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* 2. Konten utama (kecuali navbar & modal) naik ke atas aurora */
+main,
+section,
+header,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* 3. Buat section di bawah hero transparan agar aurora tetap kelihatan */
+main section:not(.hero) {
+    background-color: transparent !important;
+}
+
+/* === BENTO GRID (GLASSMORPHISM + AURORA FRIENDLY) === */
+.bento-section {
+    max-width: 1080px;
+    margin: 2.5rem auto;
+    padding: 0 1.25rem;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+}
+
+.bento-card {
+    position: relative;
+    padding: 1.65rem;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(225, 29, 72, 0.14);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(225, 29, 72, 0.45);
+    box-shadow: 0 14px 36px rgba(225, 29, 72, 0.14);
+}
+
+.bento-wide {
+    grid-column: span 2;
+}
+
+.bento-accent {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.bento-accent .bento-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.bento-accent p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.bento-badge {
+    width: fit-content;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(225, 29, 72, 0.12);
+    color: #e11d48;
+    margin-bottom: 0.25rem;
+}
+
+.bento-big {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #e11d48;
+}
+
+.bento-card h3 {
+    margin: 0;
+}
+
+.bento-card p {
+    margin: 0;
+    line-height: 1.55;
+    opacity: 0.85;
+}
+
+.bento-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .bento-card:not(.bento-accent) {
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .bento-card:not(.bento-accent):hover {
+    border-color: rgba(225, 29, 72, 0.65);
+}
+
+/* Responsif di layar HP */
+@media (max-width: 768px) {
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+    .bento-wide {
+        grid-column: span 1;
+    }
+    .bento-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* === MAGNETIC BUTTON === */
+.btn-magnetic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.45rem;
+    border-radius: 999px;
+    background: #e11d48;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+.btn-magnetic:hover {
+    background: #be123c;
+    box-shadow: 0 12px 28px rgba(225, 29, 72, 0.45);
+}
+
+/* === FLOATING CHATBOT PIK-R === */
+.pikr-chat-toggle {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 7rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    color: #fff;
+    font-size: 1.45rem;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(225, 29, 72, 0.38);
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pikr-chat-toggle:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(225, 29, 72, 0.5);
+}
+
+.pikr-chat-window {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 7rem;
+    width: 340px;
+    max-width: calc(100vw - 2rem);
+    height: 460px;
+    max-height: calc(100vh - 7rem);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(225, 29, 72, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9998;
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.pikr-chat-window.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.pikr-chat-header {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    color: #fff;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pikr-chat-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.pikr-chat-status {
+    font-size: 0.72rem;
+    opacity: 0.9;
+    display: block;
+    font-weight: 400;
+}
+
+.pikr-chat-close {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.pikr-chat-messages {
+    flex: 1;
+    padding: 0.9rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+}
+
+.pikr-msg {
+    max-width: 84%;
+    padding: 0.6rem 0.85rem;
+    border-radius: 14px;
+    line-height: 1.45;
+    word-wrap: break-word;
+}
+
+.pikr-msg.bot {
+    align-self: flex-start;
+    background: #f1f5f9;
+    color: #0f172a;
+    border-bottom-left-radius: 4px;
+}
+
+.pikr-msg.user {
+    align-self: flex-end;
+    background: #e11d48;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.pikr-quick-replies {
+    padding: 0.45rem 0.85rem 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.pikr-chip {
+    background: rgba(225, 29, 72, 0.08);
+    color: #e11d48;
+    border: 1px solid rgba(225, 29, 72, 0.25);
+    border-radius: 999px;
+    padding: 0.3rem 0.68rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.pikr-chip:hover {
+    background: #e11d48;
+    color: #fff;
+}
+
+.pikr-chat-form {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.65rem 0.75rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.pikr-chat-input {
+    flex: 1;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    border-radius: 999px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+    outline: none;
+    background: #fff;
+    color: #0f172a;
+}
+
+.pikr-chat-input:focus {
+    border-color: #e11d48;
+}
+
+.pikr-chat-send {
+    border: none;
+    background: #e11d48;
+    color: #fff;
+    border-radius: 999px;
+    padding: 0 0.95rem;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.pikr-chat-send:hover {
+    background: #be123c;
+}
+
+/* Animasi titik-titik mengetik */
+.pikr-typing span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 1px;
+    border-radius: 50%;
+    background: #64748b;
+    animation: pikrBlink 1.2s infinite both;
+}
+.pikr-typing span:nth-child(2) { animation-delay: 0.2s; }
+.pikr-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pikrBlink {
+    0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Dark Mode */
+[data-theme="dark"] .pikr-chat-window {
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] .pikr-msg.bot {
+    background: #1e293b;
+    color: #f8fafc;
+}
+[data-theme="dark"] .pikr-chat-form,
+[data-theme="dark"] .pikr-quick-replies {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .pikr-chat-input {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+}
+
+/* === FOOTER LENGKAP PIK-R SKANIGA === */
+/* === FOOTER ADAPTIF (LIGHT & DARK MODE) === */
+ .pikr-footer {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #475569;
+    border-top: 1px solid rgba(225, 29, 72, 0.18);
+    margin-top: 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.pikr-footer-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2.25rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+    gap: 2rem;
+}
+
+.pikr-footer-brand {
+    margin: 0 0 0.7rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.pikr-footer-brand span {
+    color: #e11d48;
+}
+
+.pikr-footer-desc {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.pikr-footer-tagline {
+    display: inline-block;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(225, 29, 72, 0.1);
+    color: #e11d48;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid rgba(225, 29, 72, 0.22);
+}
+
+.pikr-footer-col h4 {
+    margin: 0 0 0.9rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0f172a;
+    position: relative;
+    padding-bottom: 0.45rem;
+}
+
+.pikr-footer-col h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28px;
+    height: 2px;
+    background: #e11d48;
+    border-radius: 2px;
+}
+
+.pikr-footer-links,
+.pikr-footer-info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+}
+
+.pikr-footer-links a,
+.pikr-footer-info a {
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.pikr-footer-links a:hover,
+.pikr-footer-info a:hover {
+    color: #e11d48;
+    transform: translateX(3px);
+}
+
+.pikr-footer-info strong {
+    color: #1e293b;
+}
+
+/* Bar Bawah Halus (nggak nabrak) */
+.pikr-footer-bottom {
+    background: rgba(225, 29, 72, 0.06);
+    border-top: 1px solid rgba(225, 29, 72, 0.12);
+    color: #64748b;
+    text-align: center;
+    padding: 0.9rem 1rem;
+    font-size: 0.85rem;
+}
+
+.pikr-footer-bottom p {
+    margin: 0;
+}
+
+/* === DARK MODE === */
+[data-theme="dark"] .pikr-footer {
+    background: rgba(15, 23, 42, 0.82);
+    color: #94a3b8;
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .pikr-footer-brand,
+[data-theme="dark"] .pikr-footer-col h4,
+[data-theme="dark"] .pikr-footer-info strong {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .pikr-footer-desc,
+[data-theme="dark"] .pikr-footer-links a,
+[data-theme="dark"] .pikr-footer-info a {
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .pikr-footer-links a:hover,
+[data-theme="dark"] .pikr-footer-info a:hover {
+    color: #fb7185;
+}
+
+[data-theme="dark"] .pikr-footer-tagline {
+    background: rgba(225, 29, 72, 0.18);
+    color: #fb7185;
+    border-color: rgba(225, 29, 72, 0.35);
+}
+
+[data-theme="dark"] .pikr-footer-bottom {
+    background: rgba(2, 6, 23, 0.45);
+    border-top-color: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 900px) {
+    .pikr-footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .pikr-footer-container {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding: 2.25rem 1.25rem 1.75rem;
+    }
+}
+
+/* === HOVER LOGO PIK-R === */
+.navbar-brand img,
+.logo img,
+nav img {
+    cursor: zoom-in;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+.navbar-brand img:hover,
+.logo img:hover,
+nav img:hover {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.55));
+}
+
+/* === POP-UP BESAR (LIGHTBOX) LOGO === */
+.logo-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    padding: 1.5rem;
+}
+
+.logo-modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.logo-modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    transform: scale(0.75);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-modal-overlay.open .logo-modal-content {
+    transform: scale(1);
+}
+
+.logo-modal-content img {
+    width: min(320px, 78vw);
+    height: auto;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 0.75rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(225, 29, 72, 0.5);
+    cursor: default;
+}
+
+.logo-modal-caption {
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin: 0;
+}
+
+.logo-modal-close {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.65);
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.logo-modal-close:hover {
+    background: #e11d48;
+    border-color: #e11d48;
+    transform: rotate(90deg);
+}
+
+/* === HERO PILL BADGE (PART OF SMKN 3 MAGELANG) === */
+.hero-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 1rem 0.4rem 0.5rem;
+    margin-bottom: 1.15rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    font-size: 0.85rem;
+    letter-spacing: 0.01em;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hero-pill-badge:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.hero-pill-badge img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 2px;
+}
+
+.hero-pill-badge strong {
+    font-weight: 700;
+}
+
+@media (max-width: 560px) {
+    .hero-pill-badge {
+        font-size: 0.78rem;
+        padding: 0.35rem 0.85rem 0.35rem 0.45rem;
+    }
+    .hero-pill-badge img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* === LOGO BESAR DI ATAS "TENTANG PIK-R" === */
+.tentang-logo-showcase {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 1.75rem;
+}
+
+.tentang-logo-ring {
+    width: 170px;
+    height: 170px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pikrFloat 4.5s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.tentang-logo-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 24px rgba(225, 29, 72, 0.25));
+}
+
+[data-theme="dark"] .tentang-logo-ring {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+.tentang-logo-ring:hover {
+    transform: scale(1.06);
+    /* box-shadow: */
+        /* 0 22px 50px rgba(225, 29, 72, 0.32), */
+        /* 0 0 0 12px rgba(225, 29, 72, 0.1); */
+}
+
+
+@keyframes pikrFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+
+
+/* Responsif di layar HP */
+@media (max-width: 560px) {
+    .tentang-logo-ring {
+        width: 135px;
+        height: 135px;
+    }
+}
+
+.logo-modal-content img {
+    width: min(320px, 78vw);
+    height: auto;
+    object-fit: contain;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.45));
+    cursor: default;
+}
+
+.logo-modal-overlay {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Layar belakang: transparan murni + tetap blur */
+.logo-modal-overlay {
+    background: transparent !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* Logo di dalam modal: tanpa bg putih, padding, & bingkai */
+.logo-modal-content img {
+    width: min(320px, 78vw);
+    height: auto;
+    object-fit: contain;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.35));
+    cursor: default;
+}

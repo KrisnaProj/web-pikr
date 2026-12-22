@@ -1,4 +1,4 @@
-const EMAIL_PIKR = "email-pikr@gmail.com";
+const EMAIL_PIKR = "pikrskaniga003@gmail.com";
 
 // ==========================================
 // KONTROL KETERSEDIAAN KONSELOR
@@ -6,7 +6,7 @@ const EMAIL_PIKR = "email-pikr@gmail.com";
 // - Hapus tanda "//" = Tidak Tersedia
 // ==========================================
 const TIDAK_TERSEDIA = [
-     "Konselor 1",
+    //  "Konselor 1",
     // "Konselor 2",
     // "Konselor 3",
     // "Konselor 4",
