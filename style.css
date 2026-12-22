@@ -2628,3 +2628,48 @@ nav img:hover {
     filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.35));
     cursor: default;
 }
+
+/* === FIX HAMBURGER & MENU MOBILE === */
+.logo {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    header,
+    .navbar {
+        overflow: visible !important;
+    }
+
+    .nav-links {
+        position: fixed !important;
+        top: 68px; /* sesuaikan dengan tinggi navbar kamu */
+        left: 0;
+        right: 0;
+        width: 100%;
+        display: none !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem 1rem;
+        margin: 0;
+        list-style: none;
+        background: #ffffff;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        z-index: 9999 !important;
+    }
+
+    [data-theme="dark"] .nav-links {
+        background: #0f172a;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links.open {
+        display: flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        max-height: 80vh !important;
+        pointer-events: auto !important;
+    }
+}
